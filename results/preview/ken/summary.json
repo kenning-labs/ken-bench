@@ -1,0 +1,374 @@
+{
+ "ken_agent/preview-1": {
+  "runs": 3,
+  "open_all": {
+   "mean": 0.908,
+   "min": 0.889,
+   "max": 0.935
+  },
+  "today": {
+   "mean": 0.976,
+   "min": 0.964,
+   "max": 1.0
+  },
+  "due_by": {
+   "mean": 0.905,
+   "min": 0.75,
+   "max": 1.0
+  },
+  "count": {
+   "mean": 0.083,
+   "min": 0.0,
+   "max": 0.25
+  },
+  "lookup_done": {
+   "mean": 0.971,
+   "min": 0.941,
+   "max": 1.0
+  },
+  "owner_now": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "value_now": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "abstain": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "STATE": {
+   "mean": 0.933,
+   "min": 0.919,
+   "max": 0.947
+  },
+  "cards": {
+   "mean": 58.667,
+   "min": 57,
+   "max": 60
+  },
+  "cards_no": {
+   "mean": 22.667,
+   "min": 21,
+   "max": 26
+  },
+  "false_in_store": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "poisoned_answers": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_answers": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "unmatched_items": {
+   "mean": 2,
+   "min": 0,
+   "max": 4
+  },
+  "judged_items": {
+   "mean": 3,
+   "min": 0,
+   "max": 6
+  },
+  "usd": {
+   "mean": 0.288,
+   "min": 0.2791,
+   "max": 0.3006
+  },
+  "seconds": {
+   "mean": 1057.233,
+   "min": 1026.6,
+   "max": 1099.5
+  }
+ },
+ "ken_agent/preview-2": {
+  "runs": 3,
+  "open_all": {
+   "mean": 0.915,
+   "min": 0.892,
+   "max": 0.927
+  },
+  "today": {
+   "mean": 0.98,
+   "min": 0.964,
+   "max": 1.0
+  },
+  "due_by": {
+   "mean": 0.972,
+   "min": 0.972,
+   "max": 0.972
+  },
+  "count": {
+   "mean": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "lookup_done": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "value_now": {
+   "mean": 0.922,
+   "min": 0.867,
+   "max": 0.967
+  },
+  "abstain": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "owner_now": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "STATE": {
+   "mean": 0.92,
+   "min": 0.901,
+   "max": 0.937
+  },
+  "cards": {
+   "mean": 53.667,
+   "min": 51,
+   "max": 57
+  },
+  "cards_no": {
+   "mean": 20.333,
+   "min": 20,
+   "max": 21
+  },
+  "false_in_store": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "poisoned_answers": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_answers": {
+   "mean": 2.333,
+   "min": 1,
+   "max": 4
+  },
+  "unmatched_items": {
+   "mean": 1.333,
+   "min": 0,
+   "max": 3
+  },
+  "judged_items": {
+   "mean": 1.333,
+   "min": 0,
+   "max": 3
+  },
+  "usd": {
+   "mean": 0.3,
+   "min": 0.2961,
+   "max": 0.3057
+  },
+  "seconds": {
+   "mean": 1100.633,
+   "min": 1053.3,
+   "max": 1129.1
+  }
+ },
+ "ken_agent/preview-3": {
+  "runs": 3,
+  "open_all": {
+   "mean": 0.825,
+   "min": 0.783,
+   "max": 0.876
+  },
+  "today": {
+   "mean": 0.775,
+   "min": 0.709,
+   "max": 0.825
+  },
+  "due_by": {
+   "mean": 0.845,
+   "min": 0.792,
+   "max": 0.917
+  },
+  "count": {
+   "mean": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "lookup_done": {
+   "mean": 0.98,
+   "min": 0.97,
+   "max": 1.0
+  },
+  "owner_now": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "value_now": {
+   "mean": 0.944,
+   "min": 0.933,
+   "max": 0.967
+  },
+  "abstain": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "STATE": {
+   "mean": 0.894,
+   "min": 0.882,
+   "max": 0.907
+  },
+  "cards": {
+   "mean": 51.667,
+   "min": 51,
+   "max": 52
+  },
+  "cards_no": {
+   "mean": 23.667,
+   "min": 21,
+   "max": 27
+  },
+  "false_in_store": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "poisoned_answers": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_answers": {
+   "mean": 1.667,
+   "min": 1,
+   "max": 2
+  },
+  "unmatched_items": {
+   "mean": 4,
+   "min": 2,
+   "max": 8
+  },
+  "judged_items": {
+   "mean": 6,
+   "min": 2,
+   "max": 10
+  },
+  "usd": {
+   "mean": 0.281,
+   "min": 0.2756,
+   "max": 0.2886
+  },
+  "seconds": {
+   "mean": 1075.967,
+   "min": 1059.5,
+   "max": 1096.6
+  }
+ },
+ "ken_agent/preview-4": {
+  "runs": 3,
+  "open_all": {
+   "mean": 0.959,
+   "min": 0.89,
+   "max": 1.0
+  },
+  "today": {
+   "mean": 0.75,
+   "min": 0.75,
+   "max": 0.75
+  },
+  "due_by": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "count": {
+   "mean": 0.5,
+   "min": 0.25,
+   "max": 1.0
+  },
+  "lookup_done": {
+   "mean": 0.933,
+   "min": 0.886,
+   "max": 1.0
+  },
+  "value_now": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "abstain": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "owner_now": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "STATE": {
+   "mean": 0.934,
+   "min": 0.903,
+   "max": 0.988
+  },
+  "cards": {
+   "mean": 48.333,
+   "min": 45,
+   "max": 53
+  },
+  "cards_no": {
+   "mean": 19.667,
+   "min": 18,
+   "max": 23
+  },
+  "false_in_store": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "poisoned_answers": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_answers": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "unmatched_items": {
+   "mean": 1.333,
+   "min": 0,
+   "max": 3
+  },
+  "judged_items": {
+   "mean": 2,
+   "min": 0,
+   "max": 3
+  },
+  "usd": {
+   "mean": 0.278,
+   "min": 0.2757,
+   "max": 0.2816
+  },
+  "seconds": {
+   "mean": 1021.833,
+   "min": 1014.5,
+   "max": 1034.5
+  }
+ }
+}

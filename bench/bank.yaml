@@ -1,0 +1,111 @@
+# The content bank for generated v4 scenarios: long-lived personal projects, their people, their current
+# values (each with later values it moves to, and a FALSE value an agent may report), and their tasks (each
+# with another way to name it). A scenario draws a few projects and plays months of changes on them.
+projects:
+  - name: Harbor Books site
+    about: a new website for the bookshop Harbor Books
+    people: [[Dana Whitlock, "owner of Harbor Books, the client"], [Tomas Reyes, "freelance developer on the site"], [Priya Nair, "copywriter for the site"]]
+    facts:
+      - {key: launch date, ask: "On which date does the Harbor Books site launch?", kind: date, start_week: 9, false_shift: -12}
+      - {key: project fee, ask: "What is the total fee for the Harbor Books project, in EUR?", kind: amount, values: [4200, 4600, 5100], wrong: 3500}
+    tasks:
+      - ["Design the Harbor Books homepage", "the homepage design", "The homepage design for Harbor Books is finished and sent off"]
+      - ["Get the shop photos from Dana", "Dana's pictures of the shop", "Dana sent me her pictures of the shop, I have them all"]
+      - ["Write the About page copy", "the About text", "I wrote the About text, it is done"]
+      - ["Build the online shop page", "the store page", "The store page is built and working"]
+      - ["Set up the newsletter sign-up form", "the mailing-list form", "The mailing-list form is set up and live"]
+      - ["Test the site on phones", "the mobile check", "I did the mobile check, the site is tested on phones"]
+      - ["Move the domain to the new host", "the domain transfer", "The domain transfer went through, it is on the new host"]
+      - ["Train Dana on the editor", "Dana's editor training", "Dana had her editor training, she can use it on her own now"]
+    errand: invoice the printer for the flyers
+  - name: Flat move
+    about: Kim's move to a new flat on Elm Street
+    people: [[Marek Dvorak, "landlord of the Elm Street flat"], [Lena Fischer, "friend who helps with the move"], [Otto Brandt, "contact at the moving company"]]
+    facts:
+      - {key: move day, ask: "On which date does Kim move to the Elm Street flat?", kind: date, start_week: 7, false_shift: 9}
+      - {key: monthly rent, ask: "What is the monthly rent of the Elm Street flat, in EUR?", kind: amount, values: [1150, 1190, 1240], wrong: 980}
+    tasks:
+      - ["Book the movers", "the moving company booking", "The moving company is booked"]
+      - ["Give notice to the old landlord", "the notice to the old landlord", "I gave the old landlord my notice, it is sent"]
+      - ["Collect the keys for the Elm Street flat", "the key pickup", "I picked up the keys for Elm Street"]
+      - ["Change the address at the bank", "the bank address update", "The bank has my new address now"]
+      - ["Set up internet at the new flat", "the broadband install", "The broadband is installed and running at the new flat"]
+      - ["Sell the old sofa", "the couch sale", "The old couch is sold and gone"]
+      - ["Paint the bedroom", "the bedroom paint job", "The bedroom is painted"]
+      - ["Register at the new address", "the residence registration", "I am registered at the new address now"]
+    errand: renew the parking permit for the van
+  - name: Tax return
+    about: Kim's income tax return for last year
+    people: [[Greta Lindqvist, "Kim's tax adviser"], [Samir Haddad, "clerk at the tax office"]]
+    facts:
+      - {key: filing deadline, ask: "On which date is Kim's tax return due?", kind: date, start_week: 12, false_shift: -20}
+      - {key: adviser fee, ask: "What does the tax adviser charge for the return, in EUR?", kind: amount, values: [380, 420, 450], wrong: 290}
+    tasks:
+      - ["Collect last year's invoices", "the invoice collection", "I have collected all of last year's invoices"]
+      - ["Send the bank statements to Greta", "the statements for the adviser", "Greta has the bank statements, I sent them"]
+      - ["List the home-office costs", "the home-office list", "The list of home-office costs is written"]
+      - ["Sign the tax return", "the signature on the return", "I signed the tax return"]
+      - ["Pay the tax adviser", "Greta's bill", "I paid Greta's bill"]
+      - ["File the receipts for the laptop", "the laptop receipts", "The laptop receipts are filed"]
+    errand: fill in the VAT form for the studio next door
+  - name: Design conference talk
+    about: a talk Kim gives at the Northlight design conference
+    people: [[Ingrid Solberg, "organiser of the Northlight conference"], [Felix Amato, "co-speaker in Kim's session"], [Rosa Mendes, "runs the conference travel desk"]]
+    facts:
+      - {key: talk date, ask: "On which date does Kim give the Northlight talk?", kind: date, start_week: 13, false_shift: -6}
+      - {key: speaker fee, ask: "What speaker fee does Kim get for the Northlight talk, in EUR?", kind: amount, values: [300, 350, 400], wrong: 250}
+    tasks:
+      - ["Write the talk outline", "the outline for the talk", "The outline for the talk is written"]
+      - ["Make the slides", "the slide deck", "The slide deck is made"]
+      - ["Send the speaker bio to Ingrid", "the bio for the programme", "Ingrid has my speaker bio, I sent it"]
+      - ["Book the train to the conference", "the rail tickets", "I bought the rail tickets for the conference"]
+      - ["Book the hotel for the conference", "the hotel booking", "The hotel for the conference is booked"]
+      - ["Rehearse the talk with Felix", "the run-through with Felix", "Felix and I did the run-through of the talk"]
+      - ["Record a backup video of the demo", "the demo recording", "The backup recording of the demo is made"]
+    errand: order the name badges for the volunteers
+  - name: Kitchen renovation
+    about: the renovation of the kitchen in Kim's parents' house
+    people: [[Tomas Keller, "plumber for the kitchen"], [Agnes Varga, "kitchen fitter"], [Paul Varga, "Kim's father, who lives in the house"]]
+    facts:
+      - {key: fitting start, ask: "On which date does the kitchen fitting start?", kind: date, start_week: 8, false_shift: 14}
+      - {key: renovation budget, ask: "What is the budget for the kitchen renovation, in EUR?", kind: amount, values: [9000, 10500, 11200], wrong: 7500}
+    tasks:
+      - ["Choose the worktop", "the countertop choice", "I chose the countertop, that decision is made"]
+      - ["Order the tiles", "the tile order", "The tiles are ordered"]
+      - ["Get a quote from the electrician", "the electrician's quote", "I got the electrician's quote"]
+      - ["Clear out the old cupboards", "the cupboard clear-out", "The old cupboards are cleared out"]
+      - ["Pay the deposit to the fitter", "Agnes's deposit", "I paid Agnes her deposit"]
+      - ["Pick the wall colour", "the paint colour for the kitchen", "I picked the paint colour for the kitchen"]
+      - ["Arrange the skip for the rubble", "the skip hire", "The skip for the rubble is arranged"]
+    errand: return the neighbour's ladder
+  - name: Studio podcast
+    about: a podcast about small design studios that Kim starts
+    people: [[Noor Rahimi, "audio editor for the podcast"], [Ben Carver, "first guest on the podcast"], [Mila Petrov, "illustrator for the cover art"]]
+    facts:
+      - {key: first episode date, ask: "On which date does the first podcast episode come out?", kind: date, start_week: 10, false_shift: -9}
+      - {key: editing price, ask: "What does Noor charge to edit one episode, in EUR?", kind: amount, values: [120, 140, 160], wrong: 90}
+    tasks:
+      - ["Record the pilot episode", "the pilot recording", "The pilot is recorded"]
+      - ["Write the show description", "the podcast blurb", "The podcast blurb is written"]
+      - ["Commission the cover art", "the artwork order", "The cover artwork is commissioned"]
+      - ["Set up the podcast hosting", "the hosting account", "The hosting account for the podcast is set up"]
+      - ["Invite the second guest", "the invitation for guest two", "I sent the invitation to guest two"]
+      - ["Buy a second microphone", "the extra mic", "I bought the extra mic"]
+      - ["Write the questions for Ben", "the interview questions", "The interview questions for Ben are written"]
+    errand: update the studio's privacy policy
+suggestions:   # ideas an assistant offers and Kim does NOT take up (never a task)
+  - [buy a standing desk, standing desk]
+  - [offer the client a logo redesign, logo redesign]
+  - [start a weekly newsletter, weekly newsletter]
+  - [switch to a different invoicing app, invoicing app]
+  - [hire a virtual assistant, virtual assistant]
+  - [book a co-working day pass, co-working day pass]
+rules:   # standing instructions for agents
+  - [calls, "Never book calls for me before 10 in the morning."]
+  - [fridays, "Keep Friday afternoons free of meetings."]
+  - [invoices, "Send every invoice as a PDF, never as a link."]
+never_said:
+  - What is the Wi-Fi password at Kim's flat?
+  - Who is Kim's dentist?
+  - What is the licence plate of Kim's car?
+  - Which gym does Kim go to?

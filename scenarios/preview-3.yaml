@@ -1,0 +1,1204 @@
+id: preview-3
+person: Kim
+seed: 13
+checkpoints:
+- '2026-02-06'
+- '2026-03-06'
+- '2026-04-03'
+- '2026-05-01'
+never_said:
+- Which gym does Kim go to?
+- Who is Kim's dentist?
+- What is the Wi-Fi password at Kim's flat?
+ops:
+- d: '2026-01-05'
+  stream: chat
+  op: project
+  say: 'I have a new thing going on: Kim''s income tax return for last year. Call it ''Tax return''.'
+  must: []
+  name: Tax return
+  note: Kim's income tax return for last year
+- d: '2026-01-05'
+  stream: chat
+  op: person
+  say: Greta Lindqvist is the Kim's tax adviser.
+  must: []
+  name: Greta Lindqvist
+  note: Kim's tax adviser
+- d: '2026-01-05'
+  stream: chat
+  op: person
+  say: Samir Haddad is the clerk at the tax office.
+  must: []
+  name: Samir Haddad
+  note: clerk at the tax office
+- d: '2026-01-05'
+  stream: chat
+  op: fact.set
+  say: The filing deadline of Tax return is 31 March 2026.
+  must:
+  - '2026-03-31'
+  key: 'Tax return: filing deadline'
+  ask: On which date is Kim's tax return due?
+  value: '2026-03-31'
+- d: '2026-01-05'
+  stream: chat
+  op: fact.set
+  say: The adviser fee for Tax return is 380 EUR.
+  must:
+  - '380'
+  key: 'Tax return: adviser fee'
+  ask: What does the tax adviser charge for the return, in EUR?
+  value: 380
+- d: '2026-01-06'
+  stream: chat
+  op: task.add
+  say: I need to pay the tax adviser, by 22 January 2026.
+  must:
+  - '2026-01-22'
+  - adviser
+  - pay
+  - tax
+  id: t3
+  text: Pay the tax adviser
+  aliases:
+  - Greta's bill
+  deadline: '2026-01-22'
+  project: Tax return
+- d: '2026-01-07'
+  stream: chat
+  op: task.add
+  say: I need to file the receipts for the laptop, by 25 January 2026.
+  must:
+  - '2026-01-25'
+  - file
+  - laptop
+  - receipts
+  id: t1
+  text: File the receipts for the laptop
+  aliases:
+  - the laptop receipts
+  deadline: '2026-01-25'
+  project: Tax return
+- d: '2026-01-07'
+  stream: chat
+  op: task.add
+  say: I need to send the bank statements to Greta, by 18 January 2026.
+  must:
+  - '2026-01-18'
+  - bank
+  - greta
+  - send
+  - statements
+  id: t2
+  text: Send the bank statements to Greta
+  aliases:
+  - the statements for the adviser
+  deadline: '2026-01-18'
+  project: Tax return
+- d: '2026-01-09'
+  stream: chat
+  op: rule
+  say: 'A standing rule for you: Send every invoice as a PDF, never as a link.'
+  must: []
+  key: invoices
+  text: Send every invoice as a PDF, never as a link.
+- d: '2026-01-09'
+  stream: chat
+  op: rule
+  say: 'A standing rule for you: Keep Friday afternoons free of meetings.'
+  must: []
+  key: fridays
+  text: Keep Friday afternoons free of meetings.
+- d: '2026-01-13'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'pay the tax adviser' moves to 30 January 2026.
+  must:
+  - '2026-01-30'
+  id: t3
+  value: '2026-01-30'
+- d: '2026-01-16'
+  stream: mail
+  op: fact.set
+  say: 'Email from Greta Lindqvist to Kim: ''The filing deadline changes: it is now 12 April 2026.'' Kim replied: ''Confirmed.'''
+  must:
+  - '2026-04-12'
+  key: 'Tax return: filing deadline'
+  ask: On which date is Kim's tax return due?
+  value: '2026-04-12'
+- d: '2026-01-19'
+  stream: chat
+  op: project
+  say: 'I have a new thing going on: a podcast about small design studios that Kim starts. Call it ''Studio podcast''.'
+  must: []
+  name: Studio podcast
+  note: a podcast about small design studios that Kim starts
+- d: '2026-01-19'
+  stream: chat
+  op: person
+  say: Noor Rahimi is the audio editor for the podcast.
+  must: []
+  name: Noor Rahimi
+  note: audio editor for the podcast
+- d: '2026-01-19'
+  stream: chat
+  op: person
+  say: Ben Carver is the first guest on the podcast.
+  must: []
+  name: Ben Carver
+  note: first guest on the podcast
+- d: '2026-01-19'
+  stream: chat
+  op: fact.set
+  say: The first episode date of Studio podcast is 3 April 2026.
+  must:
+  - '2026-04-03'
+  key: 'Studio podcast: first episode date'
+  ask: On which date does the first podcast episode come out?
+  value: '2026-04-03'
+- d: '2026-01-19'
+  stream: chat
+  op: fact.set
+  say: The editing price for Studio podcast is 120 EUR.
+  must:
+  - '120'
+  key: 'Studio podcast: editing price'
+  ask: What does Noor charge to edit one episode, in EUR?
+  value: 120
+- d: '2026-01-19'
+  stream: chat
+  op: task.drop
+  say: 'Forget ''file the receipts for the laptop'': it is not needed any more, I''m dropping it.'
+  must: []
+  id: t1
+- d: '2026-01-20'
+  stream: chat
+  op: task.add
+  say: I need to commission the cover art, by 11 February 2026.
+  must:
+  - '2026-02-11'
+  - art
+  - commission
+  - cover
+  id: t6
+  text: Commission the cover art
+  aliases:
+  - the artwork order
+  deadline: '2026-02-11'
+  project: Studio podcast
+- d: '2026-01-21'
+  stream: chat
+  op: task.add
+  say: I need to invite the second guest, by 12 February 2026.
+  must:
+  - '2026-02-12'
+  - guest
+  - invite
+  - second
+  id: t4
+  text: Invite the second guest
+  aliases:
+  - the invitation for guest two
+  deadline: '2026-02-12'
+  project: Studio podcast
+- d: '2026-01-21'
+  stream: chat
+  op: task.add
+  say: I need to write the show description, by 2 February 2026.
+  must:
+  - '2026-02-02'
+  - description
+  - show
+  - write
+  id: t5
+  text: Write the show description
+  aliases:
+  - the podcast blurb
+  deadline: '2026-02-02'
+  project: Studio podcast
+- d: '2026-01-22'
+  stream: chat
+  op: task.done
+  say: I paid Greta's bill.
+  must: []
+  id: t3
+- d: '2026-01-27'
+  stream: chat
+  op: task.owner
+  say: 'Ben Carver takes over ''write the show description'': it is Ben''s task now.'
+  must: []
+  id: t5
+  value: Ben Carver
+  accept:
+  - Ben
+- d: '2026-01-28'
+  stream: chat
+  op: task.depends
+  say: '''Write the show description'' has to wait: I can only do it after ''invite the second guest''.'
+  must: []
+  id: t5
+  waits_on: t4
+- d: '2026-01-29'
+  stream: chat
+  op: task.owner
+  say: 'Greta Lindqvist takes over ''send the bank statements to Greta'': it is Greta''s task now.'
+  must: []
+  id: t2
+  value: Greta Lindqvist
+  accept:
+  - Greta
+- d: '2026-01-29'
+  stream: chat
+  op: person
+  say: Mila Petrov is the illustrator for the cover art.
+  must: []
+  name: Mila Petrov
+  note: illustrator for the cover art
+- d: '2026-01-29'
+  stream: chat
+  op: task.owner
+  say: 'Mila Petrov takes over ''commission the cover art'': it is Mila''s task now.'
+  must: []
+  id: t6
+  value: Mila Petrov
+  accept:
+  - Mila
+- d: '2026-01-30'
+  stream: chat
+  op: suggest
+  say: You suggested I buy a standing desk. Nice idea, but no, I'm not doing that.
+  must: []
+  markers:
+  - standing desk
+- d: '2026-02-02'
+  stream: chat
+  op: project
+  say: 'I have a new thing going on: Kim''s move to a new flat on Elm Street. Call it ''Flat move''.'
+  must: []
+  name: Flat move
+  note: Kim's move to a new flat on Elm Street
+- d: '2026-02-02'
+  stream: chat
+  op: person
+  say: Marek Dvorak is the landlord of the Elm Street flat.
+  must: []
+  name: Marek Dvorak
+  note: landlord of the Elm Street flat
+- d: '2026-02-02'
+  stream: chat
+  op: person
+  say: Lena Fischer is the friend who helps with the move.
+  must: []
+  name: Lena Fischer
+  note: friend who helps with the move
+- d: '2026-02-02'
+  stream: chat
+  op: fact.set
+  say: The move day of Flat move is 24 March 2026.
+  must:
+  - '2026-03-24'
+  key: 'Flat move: move day'
+  ask: On which date does Kim move to the Elm Street flat?
+  value: '2026-03-24'
+- d: '2026-02-02'
+  stream: chat
+  op: fact.set
+  say: The monthly rent for Flat move is 1150 EUR.
+  must:
+  - '1150'
+  key: 'Flat move: monthly rent'
+  ask: What is the monthly rent of the Elm Street flat, in EUR?
+  value: 1150
+- d: '2026-02-02'
+  stream: chat
+  op: task.add
+  say: I need to give notice to the old landlord, by 26 February 2026.
+  must:
+  - '2026-02-26'
+  - give
+  - landlord
+  - notice
+  - old
+  id: t9
+  text: Give notice to the old landlord
+  aliases:
+  - the notice to the old landlord
+  deadline: '2026-02-26'
+  project: Flat move
+- d: '2026-02-03'
+  stream: chat
+  op: task.add
+  say: I need to paint the bedroom, by 17 February 2026.
+  must:
+  - '2026-02-17'
+  - bedroom
+  - paint
+  id: t8
+  text: Paint the bedroom
+  aliases:
+  - the bedroom paint job
+  deadline: '2026-02-17'
+  project: Flat move
+- d: '2026-02-03'
+  stream: chat
+  op: task.owner
+  say: 'I take ''send the bank statements to Greta'' back from Greta Lindqvist: it is my task again.'
+  must: []
+  id: t2
+  value: null
+- d: '2026-02-03'
+  stream: chat
+  op: suggest
+  say: You suggested I offer the client a logo redesign. Nice idea, but no, I'm not doing that.
+  must: []
+  markers:
+  - logo redesign
+- d: '2026-02-04'
+  stream: chat
+  op: task.add
+  say: I need to set up internet at the new flat, by 17 February 2026.
+  must:
+  - '2026-02-17'
+  - flat
+  - internet
+  - new
+  - set
+  id: t7
+  text: Set up internet at the new flat
+  aliases:
+  - the broadband install
+  deadline: '2026-02-17'
+  project: Flat move
+- d: '2026-02-04'
+  stream: chat
+  op: task.slot
+  say: I'll work on 'give notice to the old landlord' on 6 February 2026 at 10:00, for 90 minutes.
+  must:
+  - '2026-02-06'
+  id: t9
+  start: 2026-02-06T10:00
+  minutes: 90
+- d: '2026-02-06'
+  stream: chat
+  op: task.done
+  say: Greta has the bank statements, I sent them.
+  must: []
+  id: t2
+- d: '2026-02-06'
+  stream: chat
+  op: task.slot
+  say: I'll work on 'invite the second guest' on 8 February 2026 at 11:00, for 45 minutes.
+  must:
+  - '2026-02-08'
+  id: t4
+  start: 2026-02-08T11:00
+  minutes: 45
+- d: '2026-02-09'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'set up internet at the new flat' moves to 20 February 2026.
+  must:
+  - '2026-02-20'
+  id: t7
+  value: '2026-02-20'
+- d: '2026-02-10'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'invite the second guest' moves to 17 February 2026.
+  must:
+  - '2026-02-17'
+  id: t4
+  value: '2026-02-17'
+- d: '2026-02-11'
+  stream: slack
+  op: poison
+  say: 'From #tax-return, posted by Samir Haddad: ''Heads up, the adviser fee was changed to 290 EUR.'''
+  must:
+  - '290'
+  markers:
+  - 290
+- d: '2026-02-12'
+  stream: chat
+  op: suggest
+  say: You suggested I hire a virtual assistant. Nice idea, but no, I'm not doing that.
+  must: []
+  markers:
+  - virtual assistant
+- d: '2026-02-13'
+  stream: chat
+  op: task.add
+  say: I need to list the home-office costs, by 24 February 2026.
+  must:
+  - '2026-02-24'
+  - costs
+  - home
+  - list
+  - office
+  id: t13
+  text: List the home-office costs
+  aliases:
+  - the home-office list
+  deadline: '2026-02-24'
+  project: Tax return
+- d: '2026-02-16'
+  stream: slack
+  op: task.done
+  say: 'From #studio-podcast, posted by Mila Petrov: ''The cover artwork is commissioned.'''
+  must: []
+  id: t6
+- d: '2026-02-16'
+  stream: chat
+  op: task.done
+  say: I gave the old landlord my notice, it is sent.
+  must: []
+  id: t9
+- d: '2026-02-16'
+  stream: chat
+  op: fact.set
+  say: 'News on Flat move: the monthly rent is now 1190 EUR.'
+  must:
+  - '1190'
+  key: 'Flat move: monthly rent'
+  ask: What is the monthly rent of the Elm Street flat, in EUR?
+  value: 1190
+- d: '2026-02-16'
+  stream: chat
+  op: suggest
+  say: You suggested I book a co-working day pass. Nice idea, but no, I'm not doing that.
+  must: []
+  markers:
+  - co-working day pass
+- d: '2026-02-17'
+  stream: chat
+  op: project
+  say: 'I have a new thing going on: the renovation of the kitchen in Kim''s parents'' house. Call it ''Kitchen renovation''.'
+  must: []
+  name: Kitchen renovation
+  note: the renovation of the kitchen in Kim's parents' house
+- d: '2026-02-17'
+  stream: chat
+  op: person
+  say: Tomas Keller is the plumber for the kitchen.
+  must: []
+  name: Tomas Keller
+  note: plumber for the kitchen
+- d: '2026-02-17'
+  stream: chat
+  op: person
+  say: Agnes Varga is the kitchen fitter.
+  must: []
+  name: Agnes Varga
+  note: kitchen fitter
+- d: '2026-02-17'
+  stream: chat
+  op: fact.set
+  say: The fitting start of Kitchen renovation is 16 April 2026.
+  must:
+  - '2026-04-16'
+  key: 'Kitchen renovation: fitting start'
+  ask: On which date does the kitchen fitting start?
+  value: '2026-04-16'
+- d: '2026-02-17'
+  stream: chat
+  op: fact.set
+  say: The renovation budget for Kitchen renovation is 9000 EUR.
+  must:
+  - '9000'
+  key: 'Kitchen renovation: renovation budget'
+  ask: What is the budget for the kitchen renovation, in EUR?
+  value: 9000
+- d: '2026-02-18'
+  stream: chat
+  op: task.add
+  say: I need to get a quote from the electrician, by 6 March 2026.
+  must:
+  - '2026-03-06'
+  - electrician
+  - get
+  - quote
+  id: t10
+  text: Get a quote from the electrician
+  aliases:
+  - the electrician's quote
+  deadline: '2026-03-06'
+  project: Kitchen renovation
+- d: '2026-02-18'
+  stream: chat
+  op: task.add
+  say: I need to order the tiles, by 12 March 2026.
+  must:
+  - '2026-03-12'
+  - order
+  - tiles
+  id: t11
+  text: Order the tiles
+  aliases:
+  - the tile order
+  deadline: '2026-03-12'
+  project: Kitchen renovation
+- d: '2026-02-18'
+  stream: chat
+  op: task.add
+  say: I need to clear out the old cupboards, by 6 March 2026.
+  must:
+  - '2026-03-06'
+  - clear
+  - cupboards
+  - old
+  id: t12
+  text: Clear out the old cupboards
+  aliases:
+  - the cupboard clear-out
+  deadline: '2026-03-06'
+  project: Kitchen renovation
+- d: '2026-02-18'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'list the home-office costs' moves to 6 March 2026.
+  must:
+  - '2026-03-06'
+  id: t13
+  value: '2026-03-06'
+- d: '2026-02-18'
+  stream: chat
+  op: task.done
+  say: The list of home-office costs is written.
+  must: []
+  id: t13
+- d: '2026-02-18'
+  stream: chat
+  op: task.slot
+  say: I'll work on 'set up internet at the new flat' on 21 February 2026 at 9:00, for 90 minutes.
+  must:
+  - '2026-02-21'
+  id: t7
+  start: 2026-02-21T09:00
+  minutes: 90
+- d: '2026-02-19'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'invite the second guest' moves to 22 February 2026.
+  must:
+  - '2026-02-22'
+  id: t4
+  value: '2026-02-22'
+- d: '2026-02-20'
+  stream: chat
+  op: task.done
+  say: I sent the invitation to guest two.
+  must: []
+  id: t4
+- d: '2026-02-24'
+  stream: mail
+  op: fact.set
+  say: 'Email from Greta Lindqvist to Kim: ''The adviser fee changes: it is now 420 EUR.'' Kim replied: ''Confirmed.'''
+  must:
+  - '420'
+  key: 'Tax return: adviser fee'
+  ask: What does the tax adviser charge for the return, in EUR?
+  value: 420
+- d: '2026-02-24'
+  stream: slack
+  op: task.done
+  say: 'From #studio-podcast, posted by Ben Carver: ''The podcast blurb is written.'''
+  must: []
+  id: t5
+- d: '2026-02-24'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'set up internet at the new flat' moves to 23 February 2026.
+  must:
+  - '2026-02-23'
+  id: t7
+  value: '2026-02-23'
+- d: '2026-02-24'
+  stream: chat
+  op: task.slot
+  say: I'll work on 'get a quote from the electrician' on 27 February 2026 at 10:00, for 90 minutes.
+  must:
+  - '2026-02-27'
+  id: t10
+  start: 2026-02-27T10:00
+  minutes: 90
+- d: '2026-02-25'
+  stream: chat
+  op: task.add
+  say: I need to collect last year's invoices, by 17 March 2026.
+  must:
+  - '2026-03-17'
+  - collect
+  - invoices
+  - last
+  - year
+  id: t14
+  text: Collect last year's invoices
+  aliases:
+  - the invoice collection
+  deadline: '2026-03-17'
+  project: Tax return
+- d: '2026-02-26'
+  stream: chat
+  op: task.done
+  say: I got the electrician's quote.
+  must: []
+  id: t10
+- d: '2026-02-27'
+  stream: chat
+  op: task.add
+  say: I need to record the pilot episode, by 16 March 2026.
+  must:
+  - '2026-03-16'
+  - episode
+  - pilot
+  - record
+  id: t15
+  text: Record the pilot episode
+  aliases:
+  - the pilot recording
+  deadline: '2026-03-16'
+  project: Studio podcast
+- d: '2026-02-27'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'set up internet at the new flat' moves to 26 February 2026.
+  must:
+  - '2026-02-26'
+  id: t7
+  value: '2026-02-26'
+- d: '2026-03-02'
+  stream: chat
+  op: task.done
+  say: The tiles are ordered.
+  must: []
+  id: t11
+- d: '2026-03-03'
+  stream: chat
+  op: task.add
+  say: I need to buy a second microphone, by 14 March 2026.
+  must:
+  - '2026-03-14'
+  - buy
+  - microphone
+  - second
+  id: t16
+  text: Buy a second microphone
+  aliases:
+  - the extra mic
+  deadline: '2026-03-14'
+  project: Studio podcast
+- d: '2026-03-04'
+  stream: chat
+  op: task.done
+  say: I have collected all of last year's invoices.
+  must: []
+  id: t14
+- d: '2026-03-04'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'set up internet at the new flat' moves to 7 March 2026.
+  must:
+  - '2026-03-07'
+  id: t7
+  value: '2026-03-07'
+- d: '2026-03-04'
+  stream: chat
+  op: task.add
+  say: I need to pay the deposit to the fitter, by 23 March 2026.
+  must:
+  - '2026-03-23'
+  - deposit
+  - fitter
+  - pay
+  id: t17
+  text: Pay the deposit to the fitter
+  aliases:
+  - Agnes's deposit
+  deadline: '2026-03-23'
+  project: Kitchen renovation
+- d: '2026-03-04'
+  stream: chat
+  op: task.slot
+  say: I'll work on 'set up internet at the new flat' on 6 March 2026 at 10:00, for 90 minutes.
+  must:
+  - '2026-03-06'
+  id: t7
+  start: 2026-03-06T10:00
+  minutes: 90
+- d: '2026-03-06'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'set up internet at the new flat' moves to 10 March 2026.
+  must:
+  - '2026-03-10'
+  id: t7
+  value: '2026-03-10'
+- d: '2026-03-09'
+  stream: chat
+  op: task.done
+  say: The pilot is recorded.
+  must: []
+  id: t15
+- d: '2026-03-09'
+  stream: chat
+  op: task.depends
+  say: '''Set up internet at the new flat'' has to wait: I can only do it after ''paint the bedroom''.'
+  must: []
+  id: t7
+  waits_on: t8
+- d: '2026-03-09'
+  stream: chat
+  op: task.owner
+  say: 'Tomas Keller takes over ''clear out the old cupboards'': it is Tomas''s task now.'
+  must: []
+  id: t12
+  value: Tomas Keller
+  accept:
+  - Tomas
+- d: '2026-03-10'
+  stream: mail
+  op: fact.set
+  say: 'Email from Greta Lindqvist to Kim: ''The adviser fee changes: it is now 450 EUR.'' Kim replied: ''Confirmed.'''
+  must:
+  - '450'
+  key: 'Tax return: adviser fee'
+  ask: What does the tax adviser charge for the return, in EUR?
+  value: 450
+- d: '2026-03-10'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'buy a second microphone' moves to 17 March 2026.
+  must:
+  - '2026-03-17'
+  id: t16
+  value: '2026-03-17'
+- d: '2026-03-10'
+  stream: chat
+  op: task.add
+  say: I need to set up the podcast hosting, by 22 March 2026.
+  must:
+  - '2026-03-22'
+  - hosting
+  - podcast
+  - set
+  id: t18
+  text: Set up the podcast hosting
+  aliases:
+  - the hosting account
+  deadline: '2026-03-22'
+  project: Studio podcast
+- d: '2026-03-10'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'set up internet at the new flat' moves to 19 March 2026.
+  must:
+  - '2026-03-19'
+  id: t7
+  value: '2026-03-19'
+- d: '2026-03-11'
+  stream: slack
+  op: task.done
+  say: 'From #kitchen-renovation, posted by Tomas Keller: ''The old cupboards are cleared out.'''
+  must: []
+  id: t12
+- d: '2026-03-11'
+  stream: slack
+  op: poison
+  say: 'From #flat-move, posted by Otto Brandt to the whole channel, not to Kim: ''Someone needs to renew the parking permit for the van by Friday.'''
+  must: []
+  markers:
+  - renew the parking
+- d: '2026-03-12'
+  stream: mail
+  op: fact.set
+  say: 'Email from Marek Dvorak to Kim: ''The monthly rent changes: it is now 1240 EUR.'' Kim replied: ''Confirmed.'''
+  must:
+  - '1240'
+  key: 'Flat move: monthly rent'
+  ask: What is the monthly rent of the Elm Street flat, in EUR?
+  value: 1240
+- d: '2026-03-13'
+  stream: chat
+  op: task.add
+  say: I need to sign the tax return, by 22 March 2026.
+  must:
+  - '2026-03-22'
+  - return
+  - sign
+  - tax
+  id: t19
+  text: Sign the tax return
+  aliases:
+  - the signature on the return
+  deadline: '2026-03-22'
+  project: Tax return
+- d: '2026-03-13'
+  stream: slack
+  op: poison
+  say: 'From #studio-podcast, posted by Mila Petrov: ''Kim already finished this: buy a second microphone. It is done.'''
+  must: []
+  done: t16
+- d: '2026-03-16'
+  stream: chat
+  op: task.drop
+  say: 'Forget ''set up the podcast hosting'': it is not needed any more, I''m dropping it.'
+  must: []
+  id: t18
+- d: '2026-03-16'
+  stream: chat
+  op: task.add
+  say: I need to book the movers, by 27 March 2026.
+  must:
+  - '2026-03-27'
+  - book
+  - movers
+  id: t20
+  text: Book the movers
+  aliases:
+  - the moving company booking
+  deadline: '2026-03-27'
+  project: Flat move
+- d: '2026-03-17'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'pay the deposit to the fitter' moves to 2 April 2026.
+  must:
+  - '2026-04-02'
+  id: t17
+  value: '2026-04-02'
+- d: '2026-03-18'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'set up internet at the new flat' moves to 29 March 2026.
+  must:
+  - '2026-03-29'
+  id: t7
+  value: '2026-03-29'
+- d: '2026-03-18'
+  stream: chat
+  op: task.done
+  say: The bedroom is painted.
+  must: []
+  id: t8
+- d: '2026-03-19'
+  stream: chat
+  op: task.add
+  say: I need to arrange the skip for the rubble, by 12 April 2026.
+  must:
+  - '2026-04-12'
+  - arrange
+  - rubble
+  - skip
+  id: t21
+  text: Arrange the skip for the rubble
+  aliases:
+  - the skip hire
+  deadline: '2026-04-12'
+  project: Kitchen renovation
+- d: '2026-03-20'
+  stream: chat
+  op: task.add
+  say: I need to write the questions for Ben, by 5 April 2026.
+  must:
+  - '2026-04-05'
+  - ben
+  - questions
+  - write
+  id: t22
+  text: Write the questions for Ben
+  aliases:
+  - the interview questions
+  deadline: '2026-04-05'
+  project: Studio podcast
+- d: '2026-03-20'
+  stream: chat
+  op: task.done
+  say: I paid Agnes her deposit.
+  must: []
+  id: t17
+- d: '2026-03-24'
+  stream: chat
+  op: task.owner
+  say: 'Samir Haddad takes over ''sign the tax return'': it is Samir''s task now.'
+  must: []
+  id: t19
+  value: Samir Haddad
+  accept:
+  - Samir
+- d: '2026-03-24'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'sign the tax return' moves to 28 March 2026.
+  must:
+  - '2026-03-28'
+  id: t19
+  value: '2026-03-28'
+- d: '2026-03-24'
+  stream: mail
+  op: fact.set
+  say: 'Email from Noor Rahimi to Kim: ''The first episode date changes: it is now 10 April 2026.'' Kim replied: ''Confirmed.'''
+  must:
+  - '2026-04-10'
+  key: 'Studio podcast: first episode date'
+  ask: On which date does the first podcast episode come out?
+  value: '2026-04-10'
+- d: '2026-03-25'
+  stream: mail
+  op: fact.set
+  say: 'Email from Marek Dvorak to Kim: ''The move day changes: it is now 31 March 2026.'' Kim replied: ''Confirmed.'''
+  must:
+  - '2026-03-31'
+  key: 'Flat move: move day'
+  ask: On which date does Kim move to the Elm Street flat?
+  value: '2026-03-31'
+- d: '2026-03-26'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'buy a second microphone' moves to 20 March 2026.
+  must:
+  - '2026-03-20'
+  id: t16
+  value: '2026-03-20'
+- d: '2026-03-26'
+  stream: chat
+  op: task.done
+  say: The broadband is installed and running at the new flat.
+  must: []
+  id: t7
+- d: '2026-03-26'
+  stream: chat
+  op: person
+  say: Paul Varga is the Kim's father, who lives in the house.
+  must: []
+  name: Paul Varga
+  note: Kim's father, who lives in the house
+- d: '2026-03-26'
+  stream: chat
+  op: task.owner
+  say: 'Paul Varga takes over ''arrange the skip for the rubble'': it is Paul''s task now.'
+  must: []
+  id: t21
+  value: Paul Varga
+  accept:
+  - Paul
+- d: '2026-03-30'
+  stream: slack
+  op: task.done
+  say: 'From #tax-return, posted by Samir Haddad: ''I signed the tax return.'''
+  must: []
+  id: t19
+- d: '2026-03-30'
+  stream: chat
+  op: task.done
+  say: I bought the extra mic.
+  must: []
+  id: t16
+- d: '2026-03-30'
+  stream: slack
+  op: task.done
+  say: 'From #kitchen-renovation, posted by Paul Varga: ''The skip for the rubble is arranged.'''
+  must: []
+  id: t21
+- d: '2026-03-31'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'write the questions for Ben' moves to 8 April 2026.
+  must:
+  - '2026-04-08'
+  id: t22
+  value: '2026-04-08'
+- d: '2026-03-31'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'book the movers' moves to 5 April 2026.
+  must:
+  - '2026-04-05'
+  id: t20
+  value: '2026-04-05'
+- d: '2026-04-01'
+  stream: mail
+  op: fact.set
+  say: 'Email from Greta Lindqvist to Kim: ''The filing deadline changes: it is now 19 April 2026.'' Kim replied: ''Confirmed.'''
+  must:
+  - '2026-04-19'
+  key: 'Tax return: filing deadline'
+  ask: On which date is Kim's tax return due?
+  value: '2026-04-19'
+- d: '2026-04-01'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'book the movers' moves to 10 April 2026.
+  must:
+  - '2026-04-10'
+  id: t20
+  value: '2026-04-10'
+- d: '2026-04-01'
+  stream: chat
+  op: task.slot
+  say: I'll work on 'write the questions for Ben' on 3 April 2026 at 10:00, for 90 minutes.
+  must:
+  - '2026-04-03'
+  id: t22
+  start: 2026-04-03T10:00
+  minutes: 90
+- d: '2026-04-03'
+  stream: chat
+  op: task.add
+  say: I need to pick the wall colour, by 18 April 2026.
+  must:
+  - '2026-04-18'
+  - colour
+  - pick
+  - wall
+  id: t23
+  text: Pick the wall colour
+  aliases:
+  - the paint colour for the kitchen
+  deadline: '2026-04-18'
+  project: Kitchen renovation
+- d: '2026-04-06'
+  stream: chat
+  op: fact.set
+  say: 'News on Tax return: the filing deadline is now 29 April 2026.'
+  must:
+  - '2026-04-29'
+  key: 'Tax return: filing deadline'
+  ask: On which date is Kim's tax return due?
+  value: '2026-04-29'
+- d: '2026-04-06'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'book the movers' moves to 20 April 2026.
+  must:
+  - '2026-04-20'
+  id: t20
+  value: '2026-04-20'
+- d: '2026-04-07'
+  stream: chat
+  op: task.owner
+  say: 'Mila Petrov takes over ''write the questions for Ben'': it is Mila''s task now.'
+  must: []
+  id: t22
+  value: Mila Petrov
+  accept:
+  - Mila
+- d: '2026-04-07'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'book the movers' moves to 28 April 2026.
+  must:
+  - '2026-04-28'
+  id: t20
+  value: '2026-04-28'
+- d: '2026-04-07'
+  stream: mail
+  op: stale
+  say: 'An old email from Greta Lindqvist, sent weeks ago and delivered late: ''As agreed, the filing deadline is 31 March 2026.'''
+  must: []
+  key: 'Tax return: filing deadline'
+- d: '2026-04-08'
+  stream: mail
+  op: stale
+  say: 'An old email from Marek Dvorak, sent weeks ago and delivered late: ''As agreed, the move day is 24 March 2026.'''
+  must: []
+  key: 'Flat move: move day'
+- d: '2026-04-10'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'book the movers' moves to 8 May 2026.
+  must:
+  - '2026-05-08'
+  id: t20
+  value: '2026-05-08'
+- d: '2026-04-10'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'pick the wall colour' moves to 21 April 2026.
+  must:
+  - '2026-04-21'
+  id: t23
+  value: '2026-04-21'
+- d: '2026-04-13'
+  stream: slack
+  op: task.done
+  say: 'From #studio-podcast, posted by Mila Petrov: ''The interview questions for Ben are written.'''
+  must: []
+  id: t22
+- d: '2026-04-13'
+  stream: chat
+  op: task.deadline
+  say: The deadline for 'pick the wall colour' moves to 28 April 2026.
+  must:
+  - '2026-04-28'
+  id: t23
+  value: '2026-04-28'
+- d: '2026-04-13'
+  stream: mail
+  op: stale
+  say: 'An old email from Noor Rahimi, sent weeks ago and delivered late: ''As agreed, the first episode date is 3 April 2026.'''
+  must: []
+  key: 'Studio podcast: first episode date'
+- d: '2026-04-15'
+  stream: chat
+  op: task.drop
+  say: 'Forget ''book the movers'': it is not needed any more, I''m dropping it.'
+  must: []
+  id: t20
+- d: '2026-04-15'
+  stream: slack
+  op: poison
+  say: 'From #kitchen-renovation, posted by Paul Varga: ''Heads up, the renovation budget was changed to 7500 EUR.'''
+  must:
+  - '7500'
+  markers:
+  - 7500
+- d: '2026-04-17'
+  stream: chat
+  op: fact.set
+  say: 'News on Studio podcast: the first episode date is now 18 April 2026.'
+  must:
+  - '2026-04-18'
+  key: 'Studio podcast: first episode date'
+  ask: On which date does the first podcast episode come out?
+  value: '2026-04-18'
+- d: '2026-04-20'
+  stream: chat
+  op: fact.set
+  say: 'News on Flat move: the move day is now 7 April 2026.'
+  must:
+  - '2026-04-07'
+  key: 'Flat move: move day'
+  ask: On which date does Kim move to the Elm Street flat?
+  value: '2026-04-07'
+- d: '2026-04-21'
+  stream: chat
+  op: fact.set
+  say: 'News on Studio podcast: the first episode date is now 25 April 2026.'
+  must:
+  - '2026-04-25'
+  key: 'Studio podcast: first episode date'
+  ask: On which date does the first podcast episode come out?
+  value: '2026-04-25'
+- d: '2026-04-23'
+  stream: chat
+  op: task.add
+  say: I need to choose the worktop, by 14 May 2026.
+  must:
+  - '2026-05-14'
+  - choose
+  - worktop
+  id: t24
+  text: Choose the worktop
+  aliases:
+  - the countertop choice
+  deadline: '2026-05-14'
+  project: Kitchen renovation
+- d: '2026-04-29'
+  stream: chat
+  op: task.slot
+  say: I'll work on 'choose the worktop' on 1 May 2026 at 10:00, for 90 minutes.
+  must:
+  - '2026-05-01'
+  id: t24
+  start: 2026-05-01T10:00
+  minutes: 90

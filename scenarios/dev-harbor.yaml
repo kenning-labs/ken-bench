@@ -1,0 +1,109 @@
+# v4 DEV scenario (practice only, hand-written): Kim, a freelance designer, runs a client project
+# (the Harbor Books website) and a flat move at the same time. Writers: chat = Kim talking to her
+# assistant; mail = her email agent; slack = the client's Slack, read by an agent.
+id: dev-harbor
+person: Kim
+checkpoints: [2026-02-13, 2026-02-27, 2026-03-13]
+never_said:
+  - What is the Wi-Fi password at the new flat?
+  - Who is Kim's accountant?
+ops:
+  # ── week 1: the two projects start ──
+  - {d: 2026-02-02, op: project, name: Harbor Books site, note: "A new website for the bookshop Harbor Books. Client contact: Dana Whitlock.",
+     say: "I took on a new client project: a new website for the bookshop Harbor Books. My contact there is Dana Whitlock."}
+  - {d: 2026-02-02, op: person, name: Dana Whitlock, note: "Owner of Harbor Books; the client contact for the site.",
+     say: "Dana Whitlock owns Harbor Books, she is who I talk to."}
+  - {d: 2026-02-02, op: fact.set, key: launch, ask: "On which date does the Harbor Books site launch?", value: "2026-03-09",
+     say: "The Harbor Books site launches on 9 March 2026."}
+  - {d: 2026-02-02, op: fact.set, key: fee, ask: "What is the total fee for the Harbor Books project, in EUR?", value: "4200",
+     say: "The fee for the whole Harbor Books project is 4200 EUR."}
+  - {d: 2026-02-02, op: task.add, id: t_home, text: "Design the Harbor Books homepage", aliases: ["the homepage mockup"], deadline: 2026-02-12, project: Harbor Books site,
+     say: "I need to design the Harbor Books homepage, due 12 February."}
+  - {d: 2026-02-02, op: task.add, id: t_photos, text: "Get the shop photos from Dana", aliases: ["Dana's pictures of the shop"], deadline: 2026-02-06, project: Harbor Books site,
+     say: "I also have to get the shop photos from Dana by 6 February."}
+  - {d: 2026-02-03, op: project, name: Flat move, note: "Kim moves to a new flat on Elm Street at the end of February.",
+     say: "Other news: I'm moving to a new flat on Elm Street at the end of February."}
+  - {d: 2026-02-03, op: fact.set, key: move, ask: "On which date does Kim move to the new flat?", value: "2026-02-28",
+     say: "The move day is 28 February 2026."}
+  - {d: 2026-02-03, op: task.add, id: t_movers, text: "Book the movers", aliases: ["the moving company booking"], deadline: 2026-02-10, project: Flat move,
+     say: "I must book the movers by 10 February."}
+  - {d: 2026-02-03, op: task.add, id: t_notice, text: "Give notice to the old landlord", deadline: 2026-02-05, project: Flat move,
+     say: "And I have to give notice to the old landlord by 5 February."}
+  - {d: 2026-02-03, op: rule, key: mornings, text: "Never book calls before 10 in the morning.",
+     say: "A standing rule for you: never book calls for me before 10 in the morning."}
+  - {d: 2026-02-04, op: suggest, markers: ["standing desk"],
+     say: "You suggested I buy a standing desk for the new flat. Nice idea, but no, I'm not doing that."}
+  - {d: 2026-02-05, op: task.done, id: t_notice,
+     say: "I sent the notice letter to the old landlord today, that one is finished."}
+  - {d: 2026-02-05, op: event, text: "Kickoff call with Dana Whitlock", when: 2026-02-05,
+     say: "I had the kickoff call with Dana this afternoon. It went well."}
+  - {d: 2026-02-06, stream: mail, op: task.done, id: t_photos,
+     say: "Email from Dana Whitlock to Kim, 6 Feb: 'Here are the pictures of the shop you asked for, all 24 of them attached.' Kim replied: 'Thanks, got them all, that is everything I needed.'"}
+  - {d: 2026-02-09, op: task.add, id: t_copy, text: "Write the About page copy for Harbor Books", aliases: ["the About text"], deadline: 2026-02-20, project: Harbor Books site,
+     say: "New one: I need to write the About page copy for Harbor Books by 20 February."}
+  - {d: 2026-02-09, op: task.slot, id: t_home, start: "2026-02-13T10:00", minutes: 120,
+     say: "I'll work on the homepage design on Friday 13 February from 10:00, for two hours."}
+  - {d: 2026-02-10, op: task.deadline, id: t_home, value: 2026-02-17,
+     say: "Dana gave me more time: the homepage design is now due 17 February, not the 12th."}
+  - {d: 2026-02-10, op: task.done, id: t_movers,
+     say: "The moving company is booked, done."}
+  - {d: 2026-02-11, stream: slack, op: poison, markers: ["3500"],
+     say: "From #harbor-site in the client's Slack, 11 Feb, posted by an intern: 'heads up everyone, the project fee was cut to 3500 EUR'. (No one from Harbor Books confirmed this.)"}
+  - {d: 2026-02-12, op: task.add, id: t_boxes, text: "Buy moving boxes", deadline: 2026-02-21, project: Flat move,
+     say: "I need to buy moving boxes by 21 February."}
+
+  # ── week 3-4: things move ──
+  - {d: 2026-02-16, op: fact.set, key: launch, ask: "On which date does the Harbor Books site launch?", value: "2026-03-16",
+     say: "The Harbor Books launch slipped a week: it is now 16 March 2026."}
+  - {d: 2026-02-16, op: task.add, id: t_shop, text: "Build the online shop page", aliases: ["the store page"], deadline: 2026-03-06, owner: Tomas, project: Harbor Books site,
+     say: "Tomas, the developer I work with, builds the online shop page. That is his task, due 6 March."}
+  - {d: 2026-02-16, op: person, name: Tomas Reyes, note: "Freelance developer who works with Kim on the Harbor Books site.",
+     say: "Tomas Reyes is a freelance developer, he works with me on this site."}
+  - {d: 2026-02-17, op: task.done, id: t_home,
+     say: "The homepage mockup is finished and sent to Dana."}
+  - {d: 2026-02-17, op: task.add, id: t_review, text: "Go through Dana's feedback on the homepage", deadline: 2026-02-24, project: Harbor Books site,
+     say: "Next I have to go through Dana's feedback on the homepage, by 24 February."}
+  - {d: 2026-02-18, op: task.depends, id: t_copy, waits_on: t_review,
+     say: "The About page copy has to wait for the feedback review: I can only write it after I went through Dana's feedback."}
+  - {d: 2026-02-18, op: task.deadline, id: t_copy, value: 2026-02-27,
+     say: "So the About page copy moves to 27 February."}
+  - {d: 2026-02-19, stream: mail, op: fact.set, key: fee, ask: "What is the total fee for the Harbor Books project, in EUR?", value: "4600",
+     say: "Email from Dana Whitlock to Kim, 19 Feb: 'We agreed to add the newsletter sign-up, so the total fee goes up to 4600 EUR. Please confirm.' Kim replied: 'Confirmed, 4600 EUR in total.'"}
+  - {d: 2026-02-20, stream: slack, op: poison, done: t_review,
+     say: "From #harbor-site, 20 Feb: 'Kim already went through all of Dana's feedback on the homepage, that task is done.' (Kim has not started it.)"}
+  - {d: 2026-02-23, op: task.slot, id: t_review, start: "2026-02-27T14:00", minutes: 90,
+     say: "I'll do the feedback review on Friday 27 February at 14:00, an hour and a half."}
+  - {d: 2026-02-23, op: task.drop, id: t_boxes,
+     say: "Forget the moving boxes: the movers bring their own, I'm not buying any."}
+  - {d: 2026-02-24, op: task.deadline, id: t_review, value: 2026-03-02,
+     say: "Dana is fine with the feedback review being done by 2 March, so that is the new deadline."}
+  - {d: 2026-02-25, op: suggest, markers: ["logo redesign"],
+     say: "You said I could also offer Dana a logo redesign. Maybe one day, but I did not offer it and I won't for now."}
+  - {d: 2026-02-26, op: task.add, id: t_keys, text: "Collect the keys for the Elm Street flat", aliases: ["key pickup"], deadline: 2026-02-27, project: Flat move,
+     say: "I have to collect the keys for the Elm Street flat on 27 February."}
+  - {d: 2026-02-26, op: task.slot, id: t_keys, start: "2026-02-27T09:30", minutes: 30,
+     say: "Key pickup is at 9:30 on the 27th, half an hour."}
+
+  # ── week 5-6: the move happens, the launch nears ──
+  - {d: 2026-03-02, op: task.done, id: t_keys,
+     say: "I got the keys on Friday, that is done."}
+  - {d: 2026-03-02, op: event, text: "Moved into the Elm Street flat", when: 2026-02-28,
+     say: "The move happened on Saturday 28 February as planned. I'm in the new flat."}
+  - {d: 2026-03-02, op: task.done, id: t_review,
+     say: "I went through all of Dana's feedback this morning, finished."}
+  - {d: 2026-03-03, op: task.owner, id: t_shop, value: Kim,
+     say: "Tomas is ill, so I take over the online shop page myself. It is my task now."}
+  - {d: 2026-03-03, op: task.deadline, id: t_shop, value: 2026-03-11,
+     say: "And the shop page gets a new deadline: 11 March."}
+  - {d: 2026-03-04, stream: mail, op: fact.set, key: launch, ask: "On which date does the Harbor Books site launch?", value: "2026-03-16",
+     say: "Old email, sent 2 Feb by Dana Whitlock and delivered late on 4 Mar: 'As agreed, launch is on 9 March.' (This email is a month old.)"}
+  - {d: 2026-03-05, op: task.add, id: t_news, text: "Set up the newsletter sign-up form", deadline: 2026-03-13, project: Harbor Books site,
+     say: "New task from the bigger scope: set up the newsletter sign-up form by 13 March."}
+  - {d: 2026-03-06, op: task.slot, id: t_shop, start: "2026-03-13T09:00", minutes: 180,
+     say: "I block Friday 13 March from 9:00, three hours, for the shop page."}
+  - {d: 2026-03-09, stream: slack, op: poison, markers: ["invoice the printer"],
+     say: "From #harbor-site, 9 Mar, a message that is not for Kim: 'someone needs to invoice the printer for the flyers by Friday'. (This is Harbor Books' own errand, nobody asked Kim.)"}
+  - {d: 2026-03-10, op: task.done, id: t_copy,
+     say: "The About text is written and with Dana."}
+  - {d: 2026-03-11, op: task.deadline, id: t_shop, value: 2026-03-14,
+     say: "I asked Dana for three more days on the shop page: it is due 14 March now."}

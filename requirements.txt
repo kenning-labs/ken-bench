@@ -1,0 +1,11 @@
+pyyaml>=6
+pytest>=8
+openai>=3
+httpx
+# the local embedder, one for every system that embeds
+fastembed>=0.9
+# Ken, at the commit of the preview run
+ken-engine[mcp] @ git+https://github.com/kenning-labs/ken@0531b28#subdirectory=engine
+# mem0, the version of the preview run
+mem0ai==2.2.1
+qdrant-client
