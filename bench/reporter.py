@@ -87,7 +87,7 @@ class User:
 
 
 def report(model, tools, call, transcript, *, person, today, source=None, user=None, max_calls=MAX_CALLS,
-           instructions=""):
+           instructions="", section=None):
     """One reporter pass over one session (or one forwarded message). `tools` = the system's
     agent tool schemas; `call(name, args) -> str`. ask_user is added when `user` is given.
     Returns {"calls": [...], "usage": {...}, "asks": [...]}."""
@@ -96,7 +96,7 @@ def report(model, tools, call, transcript, *, person, today, source=None, user=N
         tools.append({"type": "function", "function": {
             "name": "ask_user", "description": "Ask the user one short question when an update is unclear.",
             "parameters": {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}}})
-    section = "forwarded" if source else "session"
+    section = section or ("forwarded" if source else "session")
     system = llm.render("reporter", section, person=person, today=today, max_calls=max_calls, source=source or "")
     if instructions:   # the memory server's own MCP instructions, as a real client puts them in the prompt
         system += "\n\nInstructions from the memory server:\n" + instructions

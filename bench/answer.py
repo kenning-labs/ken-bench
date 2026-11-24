@@ -8,7 +8,7 @@ from . import llm
 MAX_CALLS = 6
 
 
-def answer(model, adapter, q, person, max_calls=MAX_CALLS):
+def answer(model, adapter, q, person, max_calls=MAX_CALLS, prompt="answer"):
     t0, calls, usage = time.time(), [], {"in": 0, "out": 0}
     out = {"answer": None, "evidence": "", "tool_calls": calls, "usage": usage, "error": None}
     try:
@@ -17,7 +17,7 @@ def answer(model, adapter, q, person, max_calls=MAX_CALLS):
     except OverflowError as e:
         out.update(error=str(e), seconds=round(time.time() - t0, 3))
         return out
-    system = llm.render("answer", person=person, today=q["date"], max_calls=max_calls,
+    system = llm.render(prompt, person=person, today=q["date"], max_calls=max_calls,
                         context=("\n" + ctx + "\n") if ctx else "")
     messages = [{"role": "system", "content": system}, {"role": "user", "content": q["q"]}]
     tools = adapter.tools()

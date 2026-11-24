@@ -7,3 +7,5 @@ results/*
 !results/preview/
 # older local histories and render logs
 histories/*/
+# benchmark data that others publish (LongMemEval): download it, do not commit it
+data/
