@@ -30,7 +30,7 @@ PERSON = "the user"
 TOP_K = 10
 FULL = ("I will give you several history chats between you and a user. Please answer the question based on the relevant "
         "chat history.\n\n\nHistory Chats:\n\n{}\n\nCurrent Date: {}\nQuestion: {}\nAnswer:")      # the official prompt
-EST = {"ken": 0.15, "full": 0.02, "search": 0.02}       # USD booked before one question starts
+EST = {"ken": 0.6, "full": 0.06, "search": 0.02}       # USD booked before one question starts
 
 
 def iso(d):
@@ -148,8 +148,12 @@ def job(system, q, out, dry):
     return f"{system} {q['question_id']}: {rec['seconds']}s, cards {rec['cards']}" + (f", ERROR {rec['error'][:80]}" if rec.get("error") else "")
 
 
-def load(path, types, limit):
+def load(path, types, limit, sample=0, seed=0):
+    """`sample`: that many questions, drawn with `seed` from the questions sorted by id, so anyone draws the same ones."""
     qs = [q for q in json.load(open(path)) if not types or q["question_type"] in types]
+    if sample:
+        import random
+        qs = sorted(random.Random(seed).sample(sorted(qs, key=lambda q: q["question_id"]), sample), key=lambda q: q["question_id"])
     return qs[:limit] if limit else qs
 
 
@@ -209,13 +213,15 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--sample", type=int, default=0, help="a random sample of this many questions")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.cmd == "judge":
         return judge(a)
     if a.cmd == "table":
         return table(a)
-    qs = load(a.data, set(filter(None, a.types.split(","))), a.limit)
+    qs = load(a.data, set(filter(None, a.types.split(","))), a.limit, a.sample, a.seed)
     units = [(s, q, a.out, a.dry_run) for s in a.systems.split(",") for q in qs]
     print(f"{len(qs)} questions x {a.systems}: {len(units)} units", flush=True)
     with ProcessPoolExecutor(max_workers=a.jobs) as pool:
