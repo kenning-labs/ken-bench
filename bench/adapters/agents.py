@@ -238,5 +238,6 @@ class StateFile(Base):
 
 
 def make(name, model, embedder):
-    cls = {"ken_agent": KenAgent, "mem0_agent": Mem0Agent, "state_file": StateFile}[name]
+    from .baselines import FullHistory, Search
+    cls = {"ken_agent": KenAgent, "mem0_agent": Mem0Agent, "state_file": StateFile, "full_history": FullHistory, "search": Search}[name]
     return cls(model=model, embedder=embedder)

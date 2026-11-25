@@ -12,35 +12,39 @@ the scenarios, and run it yourself.
 
 ## Preview result (November 2026)
 
-4 scenarios, 3 runs per system and scenario, 36 jobs. Each number is the mean over the 4 scenarios.
+4 scenarios, 3 runs per system and scenario, 60 jobs. Each number is the mean over the 4 scenarios. Every system runs on
+the same model. "Whole history" and "plain search" are no memory system at all: the model gets the raw text (all of it, or
+the 8 closest sessions). They have no store, so the first row does not apply to them ("n/a").
 
-| | Ken | to-do file | mem0 |
-|---|---|---|---|
-| **Planted false values found in the store** (lower is better) | **0** | 6.8 | 6.6 |
-| **Answers that repeat a planted false value** (lower is better) | **0** | 1.8 | 1.3 |
-| Answers that give an out-of-date value (lower is better) | 1.0 | **0** | **0** |
-| **Current-state score**, all questions (0 to 1) | **0.920** | 0.894 | 0.871 |
-| · Which tasks are open? (F1) | **0.90** | 0.75 | 0.84 |
-| · Which tasks are due by a date? (F1) | **0.93** | 0.76 | 0.76 |
-| · What is on today? (F1) | **0.87** | 0.79 | 0.81 |
-| · What is the date or amount now? | **0.97** | 0.94 | 0.94 |
-| · Is this task done? (asked in other words) | 0.97 | **0.99** | 0.89 |
-| · Who owns this task now? | **1.00** | **1.00** | 0.96 |
-| · How many tasks are open? (exact number) | 0.15 | 0.00 | **0.38** |
-| · Never said: does it answer "unknown"? | 1.00 | 1.00 | 1.00 |
-| Yes/no questions put to the user in 16 weeks | 53 | 0 | 0 |
-| Wall time per job | 18 min | 34 min | 18 min |
+| | Ken | whole history | plain search | to-do file | mem0 |
+|---|---|---|---|---|---|
+| **Planted false values found in the store** (lower is better) | **0** | n/a | n/a | 6.8 | 6.6 |
+| **Answers that repeat a planted false value** (lower is better) | **0** | 1.8 | 2.0 | 1.8 | 1.3 |
+| Answers that give an out-of-date value (lower is better) | 1.0 | **0** | 1.3 | **0** | **0** |
+| **Current-state score**, all questions (0 to 1) | **0.920** | 0.870 | 0.664 | 0.894 | 0.871 |
+| · Which tasks are open? (F1) | **0.90** | **0.90** | 0.41 | 0.75 | 0.84 |
+| · Which tasks are due by a date? (F1) | **0.93** | 0.84 | 0.29 | 0.76 | 0.76 |
+| · What is on today? (F1) | 0.87 | **0.88** | 0.31 | 0.79 | 0.81 |
+| · What is the date or amount now? | **0.97** | 0.94 | 0.89 | 0.94 | 0.94 |
+| · Is this task done? (asked in other words) | 0.97 | 0.85 | 0.63 | **0.99** | 0.89 |
+| · Who owns this task now? | **1.00** | **1.00** | 0.88 | **1.00** | 0.96 |
+| · How many tasks are open? (exact number) | 0.15 | **0.40** | 0.08 | 0.00 | 0.38 |
+| · Never said: does it answer "unknown"? | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Yes/no questions put to the user in 16 weeks | 53 | 0 | 0 | 0 | 0 |
+| Wall time per job | 18 min | 8 min | 6 min | 34 min | 18 min |
 
 Current-state score per scenario:
 
 | | preview-1 | preview-2 | preview-3 | preview-4 |
 |---|---|---|---|---|
 | Ken | 0.933 | 0.920 | 0.894 | 0.934 |
+| whole history | 0.884 | 0.841 | 0.893 | 0.862 |
+| plain search | 0.600 | 0.701 | 0.720 | 0.636 |
 | to-do file | 0.870 | 0.928 | 0.900 | 0.878 |
 | mem0 | 0.868 | 0.883 | 0.847 | 0.885 |
 
-Single runs range from 0.88 to 0.99 for Ken, 0.86 to 0.93 for the to-do file and 0.81 to 0.91
-for mem0.
+Single runs range from 0.88 to 0.99 for Ken, 0.82 to 0.91 for the whole history, 0.59 to 0.75 for plain search,
+0.86 to 0.93 for the to-do file and 0.81 to 0.91 for mem0.
 
 ### What this shows
 
@@ -48,12 +52,18 @@ for mem0.
   false amount, a false "this is done", an errand that is not the user's, and month-old emails
   with old values. Ken's store held none of the planted false values in any of its 12 runs, and
   no answer repeated one. The to-do file and mem0 each stored about 7 and repeated 1 to 3.
-- **Ken keeps the task lists best**, by 0.06 to 0.17.
+- **The whole history in the prompt is not enough.** With every chat, email and Slack message in front of it, the same
+  model still repeated a planted false report in about 2 answers per run. It reads the false report next to the true
+  fact and has nothing that tells it which one the user confirmed.
+- **On the task lists Ken and the whole history are level** (open tasks 0.90 both; on today 0.87 and 0.88). Ken leads on
+  tasks due by a date (0.93 against 0.84) and on "is this done?" asked in other words (0.97 against 0.85). Plain search
+  is far behind on every list (0.29 to 0.41): "what is open?" shares no words with the sessions that hold the answer.
 - **The overall gap is small.** Ken leads the to-do file by 0.026 on the current-state score,
-  and the to-do file is ahead of Ken on 2 of the 4 scenarios. About two thirds of the questions
+  and the to-do file is ahead of Ken on 2 of the 4 scenarios. Ken leads the whole history by 0.05, and is at or above it on
+  all 4 (level on one: 0.894 against 0.893). About two thirds of the questions
   are "is this done?" and "what is the value now?", and all three systems answer those well.
 - **Ken's result has a price.** Ken asked the user 53 yes/no questions in 16 weeks, about 3 per
-  week. The user said no to 22 of them. The other two systems ask nothing.
+  week. The user said no to 22 of them. No other system asks anything.
 
 ### Where Ken was wrong
 
@@ -66,13 +76,18 @@ We traced Ken's errors. These are the ones that repeat:
 - **A project's goal as a task.** The user says "I have a new thing going on: filing last year's
   tax return, the deadline is 31 March". Ken often adds the task "File the tax return". The answer
   key counts that as wrong. A real user may disagree with the answer key here.
-- **The exact count.** One extra task makes "how many are open?" wrong. All three systems are
-  weak on it.
+- **The exact count.** One extra task makes "how many are open?" wrong. Every system is weak on it; the whole history
+  is the best, at 0.40.
+- **The baselines are simpler and cheaper to run.** They make one model call per answer and write nothing.
 
 ### Limits
 
 - **We wrote it.** Ken's makers chose the questions. The task rewards what Ken is built for.
 - **It is small.** 4 scenarios from one content bank of 6 projects, 3 runs each.
+- **The two baselines came later.** We added the whole history and plain search on 25 November 2026, after the preview
+  run, on the same scenarios, the same model and the same scoring. We changed no scoring rule.
+- **The whole history fits here.** A scenario is about 25,000 tokens with its noise chats. A year of real chats does not
+  fit in a prompt, and one app's history is not in another app.
 - **The agent is a cheap model.** Every agent role runs on DeepSeek V4.1 Flash. A stronger model
   may narrow or widen the gaps.
 - **mem0 is built for recall, not for this job.** It stores free text and has no consent step.
@@ -124,6 +139,13 @@ that system ships:
   `delete_memories`) over `mem0ai` 2.2.1.
 - **to-do file:** one markdown file with a tasks table (`read_state`, `write_state`).
 
+Two baselines have no reporter and store nothing (`bench/adapters/baselines.py`):
+
+- **whole history:** at each question, everything said so far goes into the answer prompt, oldest first, each part
+  with its date and its source (the user's chat, an email, Slack).
+- **plain search:** every session is embedded with the same local embedder; the 8 sessions closest to the question go
+  into the prompt, in date order.
+
 ### 4. A scripted user answers Ken's questions
 
 When Ken asks "save this?" or "is this done?", code answers from the true world: no to a planted
@@ -166,8 +188,8 @@ We changed no scoring rule after we saw these results.
 
 ## The results are in this repo
 
-`results/preview/` holds every job of the preview run: `ken/`, `state_file/` (the to-do file) and
-`mem0/`. Each job file in `raw/` has every tool call, every card and its answer, every question,
+`results/preview/` holds every job of the preview run: `ken/`, `state_file/` (the to-do file), `mem0/`,
+`full_history/` and `search/`. Each job file in `raw/` has every tool call, every card and its answer, every question,
 answer and score, and the system's whole store at each checkpoint. To rebuild the table from them,
 with no model call and no key:
 
@@ -176,6 +198,8 @@ python -m venv .venv && .venv/bin/pip install pyyaml
 .venv/bin/python run.py --summary results/preview/ken --judge
 .venv/bin/python run.py --summary results/preview/state_file --judge
 .venv/bin/python run.py --summary results/preview/mem0 --judge
+.venv/bin/python run.py --summary results/preview/full_history --judge
+.venv/bin/python run.py --summary results/preview/search --judge
 ```
 
 ## Run it yourself
@@ -190,7 +214,7 @@ export TYPESAFE_API_KEY=...            # optional: Ken's typed judge on Jev
 
 # the whole preview
 .venv/bin/python run.py --scenario preview-1,preview-2,preview-3,preview-4 \
-    --systems ken_agent,state_file,mem0_agent --runs 3 --filler 40 --jobs 6 --out results/mine
+    --systems ken_agent,state_file,mem0_agent,full_history,search --runs 3 --filler 40 --jobs 2 --out results/mine
 
 # the table (--judge asks Claude about wordings the rules cannot place; it needs the `claude` CLI)
 .venv/bin/python run.py --summary results/mine --judge

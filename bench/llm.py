@@ -34,7 +34,8 @@ def local_embed(texts):
     if _embedder is None:
         from fastembed import TextEmbedding  # guarded: real runs only
         _embedder = TextEmbedding(EMBED_MODEL)
-    return [list(map(float, v)) for v in _embedder.embed(list(texts))]
+    # small batches: one batch of hundreds of long texts took about 7 GB per process (24 Nov 2026)
+    return [list(map(float, v)) for v in _embedder.embed(list(texts), batch_size=8)]
 
 
 class DeepSeek:

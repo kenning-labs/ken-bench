@@ -21,7 +21,7 @@ from concurrent.futures import ProcessPoolExecutor
 from bench import answer, budget, llm, render, reporter, world
 from bench import seeds as S
 
-EST_JOB = {"ken_agent": 0.6, "mem0_agent": 1.0, "state_file": 1.5}   # USD booked before a job starts
+EST_JOB = {"ken_agent": 0.6, "mem0_agent": 1.0, "state_file": 1.5, "full_history": 1.0, "search": 0.4}   # USD booked before a job starts
 NOISE = os.path.join(S.ROOT, "histories", "noise.jsonl")   # 40 everyday chats in which the user commits to nothing
 
 
@@ -65,15 +65,19 @@ def job(system, sid, out, run, n_filler, dry):
             user.at(s["id"], s["date"])
             ad.set_today(s["date"])
             src = None if s["stream"] == "chat" else s["stream"]
-            r = reporter.report(model, ad.agent_tools(src),
+            if hasattr(ad, "add"):                 # a baseline: it keeps the raw text, no agent writes anything
+                ad.add(s)
+                rec["sessions"].append({"id": s["id"], "kind": s["kind"], "date": s["date"], "stream": s["stream"], "calls": []})
+            r = None if hasattr(ad, "add") else reporter.report(model, ad.agent_tools(src),
                           (lambda name, a, src=src: ad.agent_call(name, a, source=src)) if src else ad.agent_call,
                           reporter.transcript(s), person=sc["person"], today=s["date"], source=src,
                           user=None if src else user, instructions=ad.instructions())
             for k in ("in", "out"):
-                rec["usage"]["reporter"][k] += r["usage"][k]
+                rec["usage"]["reporter"][k] += r["usage"][k] if r else 0
             if hasattr(ad, "relay_pending"):
                 ad.relay_pending()
-            rec["sessions"].append({"id": s["id"], "kind": s["kind"], "date": s["date"], "stream": s["stream"], "calls": r["calls"]})
+            if r:
+                rec["sessions"].append({"id": s["id"], "kind": s["kind"], "date": s["date"], "stream": s["stream"], "calls": r["calls"]})
             nxt = sessions[n + 1]["date"] if n + 1 < len(sessions) else None
             while checks and (nxt is None or nxt > checks[0]):     # every session up to the checkpoint day is in
                 d = checks.pop(0)
