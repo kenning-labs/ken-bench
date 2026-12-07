@@ -20,7 +20,7 @@ Ingest, per session in order:
   (restaled / reasked): decide(card_id, True), or False for `ken_cards_no`. Every other card
   (the maintainer's "still real?" / "done?", any system card) is left open, as a real user
   often ignores them; per session we record how many were open after ingest, with titles.
-  `raised_by` is not used to tell them apart: kip raises both kinds.
+  `raised_by` is not used to tell them apart: the reconciler raises both kinds.
 - Engine model usage during ingest (tokens per model) is counted by `Usage` (see there).
 
 Read tools for the answering agent: tasks, world, who_is, find, get_context, with the
@@ -31,7 +31,7 @@ dump(): the engine commit and effective models, per-session cards and tell outco
 checkpoint (world() + tasks() JSON) taken before the first answer after each ingest, plus a final one.
 
 Offline (tests, --dry-run, `model` is llm.Fake): no key, so the engine runs with
-`FakeKenLLM`, a deterministic stand-in for kip's model, the way the engine's own tests do
+`FakeKenLLM`, a deterministic stand-in for the reconciler model, the way the engine's own tests do
 (Engine() + Assistant(llm=fake), no judge, no Decisions).
 """
 import asyncio
@@ -86,7 +86,7 @@ class Usage:
     """Counts the engine's model usage with no engine change: while installed, every
     httpx.AsyncClient.send and httpx2.AsyncClient.send is wrapped (the openai SDK uses httpx2).
     The global spend guard (bench/budget.py) sits under this wrapper and sees the same calls. Both engine clients go through it: the openai SDK
-    (kip on the reasoning tier, the LLM judge on the fast tier) and Decisions (raw httpx
+    (the reconciler on the reasoning tier, the LLM judge on the fast tier) and Decisions (raw httpx
     POST /v1/decisions). Per call: the model from the request JSON, tokens from the response
     JSON `usage` (input_tokens/output_tokens, or prompt_tokens/completion_tokens). A call
     with no `usage` field is still counted in `calls` and in `no_usage`."""
@@ -154,7 +154,7 @@ class Usage:
 
 
 class FakeKenLLM:
-    """Offline stand-in for kip's model: from each told text it adds one task (the first 60
+    """Offline stand-in for the reconciler: from each told text it adds one task (the first 60
     chars) and remembers one person (the first capitalized word after 'User:'), which raises a
     card. Not smart; it only exercises the engine paths."""
 
